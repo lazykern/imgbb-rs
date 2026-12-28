@@ -14,7 +14,7 @@ A comprehensive and flexible [ImgBB](https://imgbb.com/) API client for Rust
 - Builder pattern for flexible configuration
 - Custom timeout settings
 - Custom user agent support
-- TLS features options: rustls-tls or native-tls
+- TLS feature options: native-tls (default) or rustls-tls
 - Use your own reqwest client with custom configuration
 
 ## Getting Started
@@ -25,7 +25,7 @@ A comprehensive and flexible [ImgBB](https://imgbb.com/) API client for Rust
 
 ```toml
 [dependencies]
-imgbb = "1.4.0"
+imgbb = "1.5.0"
 ```
 
 ## Usage Examples
@@ -146,12 +146,14 @@ async fn main() -> Result<(), imgbb::Error> {
 
 ### TLS Options
 
-By default, this crate uses the native TLS implementation. You can switch to rustls by using a feature flag:
+The default features are `blocking` and `native-tls`. To use rustls without linking the system TLS library:
 
 ```toml
 [dependencies]
-imgbb = { version = "1.3.0", features = ["rustls-tls"], default-features = false }
+imgbb = { version = "1.5.0", default-features = false, features = ["rustls-tls"] }
 ```
+
+Since 1.5.0, `default-features = false` turns off TLS as well, so you must choose `rustls-tls` or `native-tls` to make HTTPS requests. Add `blocking` if you also need reqwest's blocking API.
 
 ### Custom reqwest Client
 
