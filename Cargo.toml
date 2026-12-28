@@ -1,24 +1,24 @@
 [package]
 name = "imgbb"
 description = "ImgBB API wrapper for Rust"
-version = "1.4.0"
+version = "1.5.0"
 edition = "2021"
 authors = ["pullinglazy"]
 readme = "README.md"
 license = "MIT"
 keywords = ["imgbb", "image", "hosting", "api"]
-repository = "https://github.com/pulllazy/imgbb-rs"
+repository = "https://github.com/lazykern/imgbb-rs"
 categories = ["api-bindings"]
 
 [features]
-default = ["blocking"]
+default = ["blocking", "native-tls"]
 blocking = ["reqwest/blocking"]
 rustls-tls = ["reqwest/rustls-tls"]
 native-tls = ["reqwest/native-tls"]
 
 [dependencies]
 base64 = "0.22.1"
-reqwest = { version = "0.12.12", features = ["json"] }
+reqwest = { version = "0.12.16", default-features = false, features = ["charset", "http2", "json", "system-proxy"] }
 serde = { version = "1.0.194", features = ["derive"] }
 serde_json = "1.0.140"
 thiserror = "2.0.12"
